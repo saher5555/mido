@@ -27,8 +27,10 @@ export function HeroOpen({ lang, onOpen }: { lang: Lang; onOpen: () => void }) {
 
   return (
     <motion.section
-      exit={{ opacity: 0, scale: 1.1, filter: "blur(20px)" }}
-      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+      exit={{ clipPath: "circle(0% at 50% 50%)", opacity: 1 }}
+      initial={{ clipPath: "circle(150% at 50% 50%)" }}
+      animate={{ clipPath: "circle(150% at 50% 50%)" }}
+      transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
       className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden cursor-pointer"
       onClick={handleTap}
     >
@@ -80,8 +82,9 @@ export function HeroOpen({ lang, onOpen }: { lang: Lang; onOpen: () => void }) {
                   className="flex flex-col items-center gap-6"
                 >
                   <div className="relative">
-                    <div className="pulse-glow absolute inset-0 rounded-full" />
-                    <div className="glass-gold relative rounded-full px-10 py-5 shimmer-text font-display text-lg tracking-widest uppercase">
+                    <div className="absolute -inset-2 rounded-full border border-primary/40" />
+                    <div className="absolute inset-0 rounded-full border-2 border-primary/80" style={{ boxShadow: "0 0 40px oklch(0.82 0.14 80 / 0.4), inset 0 0 20px oklch(0.82 0.14 80 / 0.15)" }} />
+                    <div className="relative rounded-full px-12 py-5 shimmer-text font-display text-lg tracking-[0.35em] uppercase">
                       {t.tap}
                     </div>
                   </div>
