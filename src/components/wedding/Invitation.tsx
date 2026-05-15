@@ -1,0 +1,76 @@
+import { motion } from "framer-motion";
+import { Particles } from "./Particles";
+import { translations, type Lang } from "@/lib/i18n";
+import inviteBg from "@/assets/invite-bg.jpg";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  show: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.2, duration: 1, ease: [0.22, 1, 0.36, 1] } }),
+};
+
+export function Invitation({ lang }: { lang: Lang }) {
+  const t = translations[lang];
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-24 px-6">
+      <img src={inviteBg} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" width={1920} height={1280} />
+      <div className="absolute inset-0 bg-background/75" />
+      <Particles count={25} color="gold" />
+
+      <div className="relative z-10 max-w-3xl text-center">
+        <motion.div
+          initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp} custom={0}
+          className="mx-auto mb-10 h-px w-32 bg-gradient-to-r from-transparent via-primary to-transparent"
+        />
+        <motion.p
+          initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp} custom={1}
+          className="font-arabic text-2xl md:text-3xl text-gradient-gold leading-loose mb-12"
+          dir="rtl"
+        >
+          {translations.ar.blessing}
+        </motion.p>
+
+        <motion.p
+          initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp} custom={2}
+          className={`${lang === "ar" ? "font-arabic text-xl md:text-2xl leading-loose" : "font-display text-lg md:text-xl italic"} text-foreground/85 mb-14 max-w-2xl mx-auto`}
+        >
+          {t.invitation}
+        </motion.p>
+
+        <motion.div
+          initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp} custom={3}
+          className="flex items-center justify-center gap-6 md:gap-12 mb-12"
+        >
+          <div className="text-center">
+            <p className="font-arabic text-3xl md:text-5xl text-gradient-gold mb-2">محمد</p>
+            <p className="font-display text-xl md:text-2xl shimmer-text">Mohamed</p>
+          </div>
+          <div className="font-script text-5xl md:text-7xl text-primary">&amp;</div>
+          <div className="text-center">
+            <p className="font-arabic text-3xl md:text-5xl text-gradient-gold mb-2">تقي</p>
+            <p className="font-display text-xl md:text-2xl shimmer-text">Toka</p>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp} custom={4}
+          className="mx-auto mb-8 h-px w-24 bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+        />
+
+        <motion.div
+          initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={fadeUp} custom={5}
+          className="glass-gold inline-flex flex-col md:flex-row gap-6 md:gap-12 rounded-2xl px-10 py-6"
+        >
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-2">{lang === "ar" ? "التاريخ" : "Date"}</p>
+            <p className="font-display text-xl text-gradient-gold">{t.date}</p>
+          </div>
+          <div className="hidden md:block w-px bg-primary/30" />
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-2">{lang === "ar" ? "الوقت" : "Time"}</p>
+            <p className="font-display text-xl text-gradient-gold">{t.time}</p>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
