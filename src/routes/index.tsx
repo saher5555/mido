@@ -27,6 +27,9 @@ function Index() {
 
   const handleOpen = () => {
     setOpened(true);
+  };
+
+  const startMusic = () => {
     if (audioRef.current) {
       audioRef.current.volume = 0.4;
       audioRef.current.play().then(() => setMusicOn(true)).catch(() => {});
@@ -52,7 +55,7 @@ function Index() {
       {opened && <MusicToggle playing={musicOn} onToggle={toggleMusic} />}
 
       <AnimatePresence>
-        {!opened && <HeroOpen key="hero" lang={lang} onOpen={handleOpen} />}
+        {!opened && <HeroOpen key="hero" lang={lang} onOpen={handleOpen} onTap={startMusic} />}
       </AnimatePresence>
 
       {opened && (

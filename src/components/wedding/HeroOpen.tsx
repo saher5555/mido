@@ -5,7 +5,7 @@ import { Particles } from "./Particles";
 import { translations, type Lang } from "@/lib/i18n";
 import heroPoster from "@/assets/hero-bg.jpg";
 
-export function HeroOpen({ lang, onOpen }: { lang: Lang; onOpen: () => void }) {
+export function HeroOpen({ lang, onOpen, onTap }: { lang: Lang; onOpen: () => void; onTap?: () => void }) {
   const t = translations[lang];
   const videoRef = useRef<HTMLVideoElement>(null);
   const [tapped, setTapped] = useState(false);
@@ -13,6 +13,7 @@ export function HeroOpen({ lang, onOpen }: { lang: Lang; onOpen: () => void }) {
   const handleTap = () => {
     if (tapped) return;
     setTapped(true);
+    onTap?.();
     const v = videoRef.current;
     if (v) {
       v.play().catch(() => {});
