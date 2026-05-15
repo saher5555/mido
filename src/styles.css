@@ -63,9 +63,9 @@
   --gold-soft: oklch(0.88 0.08 85);
   --rose: oklch(0.75 0.14 20);
 
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
   --font-script: 'Great Vibes', cursive;
-  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Fira Sans', system-ui, sans-serif;
   --font-arabic: 'El Messiri', 'Cairo', sans-serif;
 
   --gradient-gold: linear-gradient(135deg, oklch(0.88 0.12 85), oklch(0.72 0.15 70));
