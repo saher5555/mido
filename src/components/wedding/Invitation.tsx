@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Particles } from "./Particles";
 import { translations, type Lang } from "@/lib/i18n";
 import inviteBg from "@/assets/invite-bg.jpg";
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 40 },
-  show: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.2, duration: 1, ease: [0.22, 1, 0.36, 1] } }),
+  show: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.2, duration: 1, ease: [0.22, 1, 0.36, 1] as const } }),
 };
 
 export function Invitation({ lang }: { lang: Lang }) {

@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Hand } from "lucide-react";
 import { Particles } from "./Particles";
 import { translations, type Lang } from "@/lib/i18n";
-import heroBg from "@/assets/hero-bg.jpg";
 
 export function HeroOpen({ lang, onOpen }: { lang: Lang; onOpen: () => void }) {
   const t = translations[lang];
@@ -13,11 +12,13 @@ export function HeroOpen({ lang, onOpen }: { lang: Lang; onOpen: () => void }) {
       className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden cursor-pointer"
       onClick={onOpen}
     >
-      <img
-        src={heroBg}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover scale-110"
-        style={{ animation: "subtle-zoom 20s ease-in-out infinite alternate" }}
+      <video
+        src="/hero.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0" style={{ background: "var(--gradient-overlay)" }} />
       <div className="absolute inset-0 bg-background/60" />
