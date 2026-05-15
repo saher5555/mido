@@ -5,8 +5,8 @@ import locationBg from "@/assets/location-bg.jpg";
 
 export function Location({ lang }: { lang: Lang }) {
   const t = translations[lang];
-  const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Cairo+Egypt";
-  const embed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27708.064!2d31.2357!3d30.0444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583fa60b21beeb%3A0x79dfb296e8423bba!2sCairo!5e0!3m2!1sen!2seg!4v1700000000000";
+  const mapsUrl = "https://maps.app.goo.gl/ea2Dh8AAg2gs7iKc8v";
+  const embed = "https://www.google.com/maps?q=Amira+Valley&output=embed";
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-24 px-6">
