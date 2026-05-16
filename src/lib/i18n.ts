@@ -2,7 +2,7 @@ export type Lang = "en" | "ar";
 
 export const translations = {
   en: {
-    received: "You have received a wedding invitation",
+    received: "You complete our story",
     tap: "Tap to Open",
     blessing: "May Allah bless them and join them in goodness",
     invitation: "With hearts filled with joy and happiness, we are honored to invite you to the wedding ceremony of",
@@ -26,7 +26,7 @@ export const translations = {
     music: "Music",
   },
   ar: {
-    received: "لقد تلقيت دعوة زفاف",
+    received: "حكايتنا تكمل بيك",
     tap: "اضغط للفتح",
     blessing: "بارك الله لهما و بارك عليهما و جمع بينهما في خير",
     invitation: "بقلوب يملؤها الفرح و السعادة نتشرف بدعوتكم لحضور حفل زفاف",
