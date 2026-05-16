@@ -85,7 +85,7 @@ export function Invitation({ lang }: { lang: Lang }) {
             <p className="font-aldhabi text-8xl md:text-5xl text-gradient-gold mb-3 leading-[1.4] pt-2 pb-2 relative top-4">
   محمد
 </p>
-            <p className="font-display text-xl md:text-2xl shimmer-text">
+            <p className="font-display text-3xl md:text-2xl shimmer-text">
               Mohamed
             </p>
           </div>
@@ -100,7 +100,7 @@ export function Invitation({ lang }: { lang: Lang }) {
             <p className="font-aldhabi text-8xl md:text-5xl text-gradient-gold mb-3 leading-[1.4] pt-2 pb-2">
               تقي
             </p>
-            <p className="font-display text-xl md:text-2xl shimmer-text">
+            <p className="font-display text-3xl md:text-2xl shimmer-text">
               Toka
             </p>
           </div>
