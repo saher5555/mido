@@ -29,7 +29,7 @@ export function Location({ lang }: { lang: Lang }) {
           <motion.div
             initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
             transition={{ duration: 1 }}
-            className="glass-gold rounded-2xl p-8 flex flex-col justify-center"
+          className="p-8 flex flex-col justify-center"//شيلت المربع اللي اميرة فالي
           >
             <motion.div
               animate={{ y: [0, -8, 0] }} transition={{ duration: 2, repeat: Infinity }}

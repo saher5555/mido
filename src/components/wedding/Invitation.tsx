@@ -50,10 +50,14 @@ export function Invitation({ lang }: { lang: Lang }) {
           viewport={{ once: true, amount: 0.3 }}
           variants={fadeUp}
           custom={1}
-          className="font-arabic text-2xl md:text-3xl text-gradient-gold leading-loose mb-12"
-          dir="rtl"
+          className={`${
+            lang === "ar"
+              ? "font-amiri font-bold text-3xl md:text-5xl leading-[2.2]"
+              : "font-display italic text-3xl md:text-5xl"
+          } text-gradient-gold mb-12`}
+          dir={lang === "ar" ? "rtl" : "ltr"}
         >
-          {translations.ar.blessing}
+          {t.blessing}
         </motion.p>
 
         <motion.p
@@ -129,7 +133,7 @@ export function Invitation({ lang }: { lang: Lang }) {
             <div className="w-12 md:w-20 h-px bg-primary/60" />
 
             <p className="text-2xl md:text-4xl uppercase tracking-[0.3em] text-muted-foreground">
-              {lang === "ar" ? "الخميس" : "Th"}
+              {lang === "ar" ? "الخميس" : "Thu"}
             </p>
 
             <div className="w-12 md:w-20 h-px bg-primary/60" />

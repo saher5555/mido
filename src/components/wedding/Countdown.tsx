@@ -49,26 +49,34 @@ export function Countdown({ lang }: { lang: Lang }) {
           className="mx-auto mb-16 h-px w-32 bg-gradient-to-r from-transparent via-primary to-transparent"
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {items.map((it, i) => (
-            <motion.div
-              key={it.l}
-              initial={{ opacity: 0, y: 40, rotateX: -30 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.15 }}
-              whileHover={{ y: -6, transition: { duration: 0.3 } }}
-              className="glass-gold rounded-2xl p-6 md:p-8 hover:shadow-glow transition-shadow"
-            >
-              <div className="font-display text-5xl md:text-7xl text-gradient-gold tabular-nums">
-                {String(it.v).padStart(2, "0")}
-              </div>
-              <div className={`mt-3 text-xs md:text-sm uppercase tracking-[0.3em] text-foreground/70 ${lang === "ar" ? "font-arabic" : ""}`}>
-                {it.l}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-14">
+  {items.map((it, i) => (
+    <motion.div
+      key={it.l}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: i * 0.15 }}
+      className="flex flex-col items-center justify-center"
+    >
+      <div className="font-display text-6xl md:text-8xl text-gradient-gold tabular-nums leading-none">
+        {String(it.v).padStart(2, "0")}
+      </div>
+
+      <div className="w-12 md:w-20 h-px bg-primary/50 my-4" />
+
+     <div
+  className={`mt-3 text-xl md:text-3xl text-gradient-gold ${
+    lang === "ar"
+      ? "font-arabic leading-loose"
+      : "font-display uppercase tracking-[0.15em]"
+  }`}
+>
+  {it.l}
+</div>
+    </motion.div>
+  ))}
+</div>
       </div>
     </section>
   );

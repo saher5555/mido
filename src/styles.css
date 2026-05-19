@@ -42,6 +42,7 @@
 
   /* ✨ NEW: Diwani Font */
   --font-diwani: var(--font-diwani);
+  --font-amiri: var(--font-amiri);
 }
 
 :root {
@@ -80,13 +81,15 @@
   --rose: oklch(0.75 0.14 20);
 
   --font-display: "DM Serif Display", Georgia, serif;
-  --font-script: "Great Vibes", cursive;
+  --font-script: "Great Vibes", "cursive";
   --font-body: "Fira Sans", system-ui, sans-serif;
   --font-arabic: "El Messiri", "Cairo", sans-serif;
   --font-aldhabi: "Aldhabi", serif;
+  
 
   /* ✨ NEW: Diwani Jali Font */
   --font-diwani: "Diwani Jali", "Amiri", "Scheherazade New", serif;
+  --font-amiri: "Amiri", "Scheherazade New", serif;
 
   --gradient-gold: linear-gradient(
     135deg,
@@ -142,6 +145,9 @@
   /* ✨ NEW CLASS */
   .font-diwani {
     font-family: var(--font-diwani);
+  }
+  .font-amiri {
+    font-family: var(--font-amiri);
   }
   .font-aldhabi {
   font-family: var(--font-aldhabi);
