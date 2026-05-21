@@ -54,11 +54,22 @@ export function Location({ lang }: { lang: Lang }) {
           <motion.div
             initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
             transition={{ duration: 1 }}
-            className="glass-gold rounded-2xl overflow-hidden h-80 md:h-auto"
+            className="glass-gold rounded-2xl overflow-hidden h-80 md:h-auto relative cursor-pointer group"
           >
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute inset-0 z-10 flex items-center justify-center bg-black/0 hover:bg-black/20 transition-colors duration-300"
+              aria-label={t.openMaps}
+            >
+              <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/60 text-white px-4 py-2 rounded-full text-sm flex items-center gap-2">
+                <ExternalLink className="h-4 w-4" /> {t.openMaps}
+              </span>
+            </a>
             <iframe
               src={embed}
-              className="w-full h-full border-0"
+              className="w-full h-full border-0 pointer-events-none"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title="Wedding location"
