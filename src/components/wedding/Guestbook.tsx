@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Send } from "lucide-react";
+import { Heart, Send, Loader2 } from "lucide-react";
 import { translations, type Lang } from "@/lib/i18n";
+import { db, ref, push, onValue, query, orderByChild, limitToLast } from "@/lib/firebase";
 import guestbookBg from "@/assets/guestbook-bg.jpg";
 
 type Msg = { id: string; name: string; message: string; at: number };
-const KEY = "wedding-guestbook";
+const DB_PATH = "wedding-guestbook";
 
 export function Guestbook({ lang }: { lang: Lang }) {
   const t = translations[lang];
@@ -13,25 +14,78 @@ export function Guestbook({ lang }: { lang: Lang }) {
   const [msg, setMsg] = useState("");
   const [list, setList] = useState<Msg[]>([]);
   const [hearts, setHearts] = useState<{ id: number; x: number }[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
 
+  // Listen to Firebase Realtime Database for live updates
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) setList(JSON.parse(raw));
-    } catch {}
+    const messagesRef = query(
+      ref(db, DB_PATH),
+      orderByChild("at"),
+      limitToLast(100)
+    );
+
+    const unsubscribe = onValue(messagesRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        const messages: Msg[] = Object.entries(data).map(
+          ([key, value]: [string, any]) => ({
+            id: key,
+            name: value.name,
+            message: value.message,
+            at: value.at,
+          })
+        );
+        // Sort newest first
+        messages.sort((a, b) => b.at - a.at);
+        setList(messages);
+      } else {
+        setList([]);
+      }
+      setLoading(false);
+    }, (error) => {
+      console.error("Firebase read error:", error);
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
   }, []);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !msg.trim()) return;
-    const next = [{ id: crypto.randomUUID(), name: name.trim(), message: msg.trim(), at: Date.now() }, ...list];
-    setList(next);
-    localStorage.setItem(KEY, JSON.stringify(next));
-    setName(""); setMsg("");
-    const burst = Array.from({ length: 8 }, (_, i) => ({ id: Date.now() + i, x: Math.random() * 100 }));
-    setHearts((h) => [...h, ...burst]);
-    setTimeout(() => setHearts((h) => h.filter((x) => !burst.find((b) => b.id === x.id))), 2500);
-  };
+  const submit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!name.trim() || !msg.trim() || sending) return;
+
+      setSending(true);
+      try {
+        await push(ref(db, DB_PATH), {
+          name: name.trim(),
+          message: msg.trim(),
+          at: Date.now(),
+        });
+        setName("");
+        setMsg("");
+        // Heart burst animation
+        const burst = Array.from({ length: 8 }, (_, i) => ({
+          id: Date.now() + i,
+          x: Math.random() * 100,
+        }));
+        setHearts((h) => [...h, ...burst]);
+        setTimeout(
+          () =>
+            setHearts((h) =>
+              h.filter((x) => !burst.find((b) => b.id === x.id))
+            ),
+          2500
+        );
+      } catch (err) {
+        console.error("Firebase write error:", err);
+      } finally {
+        setSending(false);
+      }
+    },
+    [name, msg, sending]
+  );
 
   return (
     <section className="relative min-h-screen overflow-hidden py-24 px-6">
@@ -92,17 +146,26 @@ export function Guestbook({ lang }: { lang: Lang }) {
           />
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium tracking-wide text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-glow"
+            disabled={sending}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium tracking-wide text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-glow disabled:opacity-60 disabled:pointer-events-none"
             style={{ background: "var(--gradient-gold)" }}
           >
-            {t.send} <Send className="h-4 w-4" />
+            {sending ? (
+              <><Loader2 className="h-4 w-4 animate-spin" /> {lang === "ar" ? "جاري الإرسال..." : "Sending..."}</>
+            ) : (
+              <>{t.send} <Send className="h-4 w-4" /></>
+            )}
           </button>
         </motion.form>
 
         <div className="mt-10 space-y-4">
-          {list.length === 0 && (
+          {loading ? (
+            <div className="flex justify-center py-8">
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+            </div>
+          ) : list.length === 0 ? (
             <p className={`${lang === "ar" ? "font-arabic" : ""} text-center text-muted-foreground italic`}>{t.noMessages}</p>
-          )}
+          ) : null}
           <AnimatePresence>
             {list.map((m) => (
               <motion.div

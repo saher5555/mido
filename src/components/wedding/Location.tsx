@@ -5,7 +5,7 @@ import locationBg from "@/assets/location-bg.jpg";
 
 export function Location({ lang }: { lang: Lang }) {
   const t = translations[lang];
-  const mapsUrl = "https://maps.app.goo.gl/ea2Dh8AAg2gs7iKc8v";
+  const mapsUrl = "https://maps.app.goo.gl/ea2Dh8AAg2gs7iKc8";
   const embed = "https://www.google.com/maps?q=Amira+Valley&output=embed";
 
   return (
@@ -29,7 +29,7 @@ export function Location({ lang }: { lang: Lang }) {
           <motion.div
             initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
             transition={{ duration: 1 }}
-          className="p-8 flex flex-col justify-center"//شيلت المربع اللي اميرة فالي
+            className="p-8 flex flex-col justify-center"//شيلت المربع اللي اميرة فالي
           >
             <motion.div
               animate={{ y: [0, -8, 0] }} transition={{ duration: 2, repeat: Infinity }}
