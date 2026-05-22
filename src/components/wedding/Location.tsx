@@ -5,7 +5,7 @@ import locationBg from "@/assets/location-bg.jpg";
 
 export function Location({ lang }: { lang: Lang }) {
   const t = translations[lang];
-  const mapsUrl = "https://maps.app.goo.gl/ea2Dh8AAg2gs7iKc8";
+  const mapsUrl = "https://www.google.com/maps/place/X58G%2B4J4+AMIRA+VALLEY،+فيلا+الأميرة+امام+فندق+كتاراكت،+طريق+سقارة+السياحي,+Al+Haraneyah,+Al+Haram,+Giza+Governorate+3381660%E2%80%AD/@29.9652675,31.176573,18z/data=!4m6!3m5!1s0x1458490010c13f27:0x2206e48adb6b3b30!8m2!3d29.9652675!4d31.176573!16s%2Fg%2F11yjx4x4hy?force=pwa&source=mlapk&g_ep=Eg1tbF8yMDI2MDUxM18wIOC7DCoASAJQAA%3D%3D";
   const embed = "https://www.google.com/maps?q=Amira+Valley&output=embed";
 
   return (
